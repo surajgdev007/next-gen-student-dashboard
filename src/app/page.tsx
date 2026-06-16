@@ -10,17 +10,21 @@ import OverviewCard from "../components/dashboard/OverviewCard";
 import { supabase } from "../lib/supabase";
 
 export default async function HomePage() {
-  const { data: courses, error } = await supabase
-    .from("courses")
-    .select("*");
+
+  const { data: courses, error } = await supabase.from("courses").select("*");
+
+  console.log("DATA:", courses);
+  console.log("ERROR:", error);
 
   if (error) {
     return (
-      <main className="
+      <main
+        className="
         flex min-h-screen
         items-center justify-center
         text-white
-      ">
+      "
+      >
         Failed to load courses
       </main>
     );
@@ -28,7 +32,6 @@ export default async function HomePage() {
 
   return (
     <main className="mx-auto min-h-screen max-w-[1600px] p-8">
-
       <FloatingBlobs />
 
       <section
@@ -40,21 +43,19 @@ export default async function HomePage() {
           lg:grid-cols-[260px_1fr]
         "
       >
-
         {/* Sidebar */}
         <Sidebar />
 
         {/* Main Content */}
         <section className="grid gap-8 lg:col-span-3">
-
           <StaggerContainer>
-
             {/* Top Bento Section */}
-            <section className="
+            <section
+              className="
               grid gap-8
               lg:grid-cols-3
-            ">
-
+            "
+            >
               {/* Hero */}
               <div className="lg:col-span-2">
                 <HeroCard />
@@ -62,18 +63,18 @@ export default async function HomePage() {
 
               {/* Overview */}
               <OverviewCard />
-
             </section>
 
             {/* Stats */}
             <StatsCard />
 
             {/* Course Grid */}
-            <section className="
+            <section
+              className="
               grid gap-8
               md:grid-cols-2
-            ">
-
+            "
+            >
               {courses?.map((course) => (
                 <CourseCard
                   key={course.id}
@@ -87,15 +88,10 @@ export default async function HomePage() {
               <div className="md:col-span-2">
                 <ActivityCard />
               </div>
-
             </section>
-
           </StaggerContainer>
-
         </section>
-
       </section>
-
     </main>
   );
 }
